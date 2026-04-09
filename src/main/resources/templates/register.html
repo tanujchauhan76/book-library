@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - Goku's Dragon Ball Library</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --goku-orange: #ff6b35;
+            --goku-blue: #4a90e2;
+            --goku-yellow: #ffd700;
+            --goku-red: #e74c3c;
+            --goku-purple: #9b59b6;
+            --goku-green: #27ae60;
+            --dark-bg: #1a1a2e;
+            --card-bg: rgba(255, 255, 255, 0.1);
+            --text-glow: 0 0 10px rgba(255, 107, 53, 0.5);
+        }
+
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff6b35 0%, #4a90e2 25%, #ffd700 50%, #e74c3c 75%, #9b59b6 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Goku's aura background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(74, 144, 226, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 215, 0, 0.1) 0%, transparent 50%);
+            animation: auraPulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.1) rotate(180deg); opacity: 0.6; }
+        }
+
+        .register-container {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--goku-orange);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            animation: kiBlast 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .register-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-conic-gradient(
+                from 0deg,
+                transparent 0deg 90deg,
+                rgba(255, 255, 255, 0.05) 90deg 180deg
+            );
+            animation: spin 30s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes kiBlast {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .register-container h2 {
+            color: var(--goku-orange);
+            text-shadow: var(--text-glow);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            animation: powerUp 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes powerUp {
+            from { text-shadow: 0 0 5px var(--goku-orange); }
+            to { text-shadow: 0 0 20px var(--goku-orange), 0 0 30px var(--goku-orange); }
+        }
+
+        .register-container .text-muted {
+            color: rgba(255, 255, 255, 0.8) !important;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--goku-orange);
+            border-radius: 10px;
+            color: white;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--goku-yellow);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-label {
+            color: var(--goku-blue);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .btn-register {
+            background: linear-gradient(45deg, var(--goku-orange), var(--goku-purple));
+            border: 2px solid var(--goku-orange);
+            border-radius: 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            width: 100%;
+            padding: 12px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+        }
+
+        .btn-register::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-register:hover::before {
+            left: 100%;
+        }
+
+        .btn-register:hover {
+            background: linear-gradient(45deg, var(--goku-purple), var(--goku-blue));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(147, 112, 219, 0.6);
+        }
+
+        .alert {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid;
+            border-radius: 15px;
+            animation: spiritBomb 0.5s ease-out;
+        }
+
+        .alert-success {
+            border-color: var(--goku-green);
+            background: linear-gradient(45deg, rgba(39, 174, 96, 0.1), rgba(46, 204, 113, 0.1));
+        }
+
+        .alert-danger {
+            border-color: var(--goku-red);
+            background: linear-gradient(45deg, rgba(231, 76, 60, 0.1), rgba(192, 57, 43, 0.1));
+        }
+
+        @keyframes spiritBomb {
+            from {
+                opacity: 0;
+                transform: translateX(-100%) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        .text-decoration-none {
+            color: var(--goku-blue) !important;
+            transition: color 0.3s ease;
+        }
+
+        .text-decoration-none:hover {
+            color: var(--goku-pink) !important;
+        }
+
+        /* Goku's Super Saiyan floating animation */
+        .register-container {
+            animation: superSaiyanFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes superSaiyanFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Dragon Ball particles */
+        .register-container::after {
+            content: '🌟';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            animation: twinkle 2s infinite;
+        }
+
+        .register-container::before {
+            content: '🏀';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 1.5rem;
+            animation: dragonBallFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        @keyframes dragonBallFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(180deg); }
+        }
+
+        /* Custom scrollbar with Goku theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--goku-orange), var(--goku-yellow));
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(45deg, var(--goku-yellow), var(--goku-red));
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <h2>Join the Saiyans!</h2>
+        <p class="text-muted">Become a warrior in Goku's library! 🏀</p>
+
+        <div th:if="${error}" class="alert alert-danger" role="alert">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span th:text="${error}"></span>
+        </div>
+        <div th:if="${message}" class="alert alert-success" role="alert">
+            <i class="fas fa-check-circle me-2"></i>
+            <span th:text="${message}"></span>
+        </div>
+
+        <form th:action="@{/register}" method="post" th:object="${user}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <div class="mb-3">
+                <label for="username" class="form-label">
+                    <i class="fas fa-user-ninja me-2"></i>Saiyan Name
+                </label>
+                <input type="text" class="form-control" id="username" th:field="*{username}" placeholder="Choose your Saiyan name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">
+                    <i class="fas fa-envelope me-2"></i>Warrior Email
+                </label>
+                <input type="email" class="form-control" id="email" th:field="*{email}" placeholder="Enter your warrior email" required>
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">
+                    <i class="fas fa-key me-2"></i>Power Level
+                </label>
+                <input type="password" class="form-control" id="password" th:field="*{password}" placeholder="Set your power level" required>
+            </div>
+            <button type="submit" class="btn btn-register">
+                <i class="fas fa-user-plus me-2"></i>Awaken Power! ⚡
+            </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0">
+            Already a Saiyan?
+            <a href="/login" class="text-decoration-none">
+                <strong>Transform back! 🏀</strong>
+            </a>
+        </p>
+
+        <div class="text-center mt-3">
+            <small class="text-muted">
+                <i class="fas fa-dragon text-warning me-1"></i>
+                "Power comes in response to a need, not a desire." - Goku 🏀
+            </small>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Goku-themed interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Kamehameha button effects
+            const registerBtn = document.querySelector('.btn-register');
+            registerBtn.addEventListener('click', function(e) {
+                const kamehameha = document.createElement('div');
+                kamehameha.style.position = 'absolute';
+                kamehameha.style.borderRadius = '50%';
+                kamehameha.style.background = 'linear-gradient(45deg, #00bfff, #ffd700, #ff6b35)';
+                kamehameha.style.transform = 'scale(0)';
+                kamehameha.style.animation = 'kamehamehaBlast 0.8s ease-out';
+                kamehameha.style.left = (e.offsetX - 10) + 'px';
+                kamehameha.style.top = (e.offsetY - 10) + 'px';
+                kamehameha.style.width = '20px';
+                kamehameha.style.height = '20px';
+                kamehameha.style.zIndex = '1000';
+
+                this.appendChild(kamehameha);
+                setTimeout(() => kamehameha.remove(), 800);
+            });
+
+            // Add sparkle effect to focused inputs
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.style.boxShadow = '0 0 20px rgba(255, 107, 53, 0.5)';
+                    this.style.transform = 'scale(1.02)';
+                });
+                input.addEventListener('blur', function() {
+                    this.style.boxShadow = '';
+                    this.style.transform = 'scale(1)';
+                });
+            });
+
+            // Add Super Saiyan transformation effect
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes kamehamehaBlast {
+                    0% { transform: scale(0); opacity: 1; }
+                    50% { transform: scale(2); opacity: 0.8; }
+                    100% { transform: scale(4); opacity: 0; }
+                }
+            `;
+            document.head.appendChild(style);
+
+            // Password strength indicator with Goku theme
+            const passwordInput = document.getElementById('password');
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+
+                if (password.length >= 8) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+                // Visual feedback based on strength
+                if (strength <= 2) {
+                    this.style.borderColor = '#ff4757';
+                    this.style.boxShadow = '0 0 10px rgba(255, 71, 87, 0.3)';
+                } else if (strength <= 3) {
+                    this.style.borderColor = '#ffa500';
+                    this.style.boxShadow = '0 0 10px rgba(255, 165, 0, 0.3)';
+                } else {
+                    this.style.borderColor = '#32cd32';
+                    this.style.boxShadow = '0 0 10px rgba(50, 205, 50, 0.3)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

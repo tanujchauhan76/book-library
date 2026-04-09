@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Book Library API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8090"
+    },
+    {
+      "key": "book_id",
+      "value": "1"
+    },
+    {
+      "key": "isbn",
+      "value": "1234567890"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Books",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books"]
+        }
+      }
+    },
+    {
+      "name": "Get Book by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books/{{book_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books", "{{book_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Book by ISBN",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books/isbn/{{isbn}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books", "isbn", "{{isbn}}"]
+        }
+      }
+    },
+    {
+      "name": "Add New Book",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Sample Book\",\n  \"author\": \"Author Name\",\n  \"isbn\": \"1234567890\",\n  \"publicationYear\": 2023,\n  \"genre\": \"Fiction\",\n  \"description\": \"A sample book description\",\n  \"totalCopies\": 10,\n  \"availableCopies\": 10,\n  \"price\": 19.99,\n  \"publisher\": \"Sample Publisher\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/books",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books"]
+        }
+      }
+    },
+    {
+      "name": "Update Book",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Book Title\",\n  \"author\": \"Updated Author\",\n  \"isbn\": \"1234567890\",\n  \"publicationYear\": 2024,\n  \"genre\": \"Non-Fiction\",\n  \"description\": \"Updated description\",\n  \"totalCopies\": 15,\n  \"availableCopies\": 12,\n  \"price\": 24.99,\n  \"publisher\": \"Updated Publisher\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/books/{{book_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books", "{{book_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Book",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books/{{book_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books", "{{book_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Borrow Book",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books/{{book_id}}/borrow",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books", "{{book_id}}", "borrow"]
+        }
+      }
+    },
+    {
+      "name": "Return Book",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/books/{{book_id}}/return",
+          "host": ["{{base_url}}"],
+          "path": ["api", "books", "{{book_id}}", "return"]
+        }
+      }
+    }
+  ]
+}
